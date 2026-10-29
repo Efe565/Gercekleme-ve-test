@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>CloudQuest — Cypress E2E Test Koşusu & Ekran Görüntüleri</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --border: #1f2937;
+      --primary: #38bdf8;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      max-width: 900px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .player-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      width: 100%;
+      max-width: 1100px;
+      margin-bottom: 2.5rem;
+    }
+    video {
+      width: 100%;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #000;
+      display: block;
+    }
+    .file-paths {
+      margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      font-size: 0.875rem;
+    }
+    .file-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+    }
+    .file-box span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .file-box strong {
+      color: #38bdf8;
+      word-break: break-all;
+    }
+    .gallery-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      max-width: 1100px;
+      width: 100%;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 1100px;
+    }
+    .gallery-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      background: #000;
+    }
+    .gallery-item .caption {
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="badge">E2E Test & UI Doğrulama</div>
+    <h1>CloudQuest — Cypress Çalışma Kaydı</h1>
+    <p class="subtitle">12 adımlı kullanıcı öğrenme yolculuğu, senaryo çözümleme ve telemetri etkileşimlerinin canlı video kaydı</p>
+  </div>
+
+  <div class="player-card">
+    <video controls autoplay loop playsinline>
+      <source src="CloudQuest_Cypress_Test_Run.mp4" type="video/mp4">
+      Tarayıcınız HTML5 video etiketini desteklemiyor.
+    </video>
+    <div class="file-paths">
+      <div class="file-box">
+        <span>Ana Video Dosyası (H.264 / 720p)</span>
+        <strong>CloudQuest_Cypress_Test_Run.mp4</strong>
+      </div>
+      <div class="file-box">
+        <span>Alternatif GIF Önizlemesi</span>
+        <strong>CloudQuest_Preview.gif</strong>
+      </div>
+      <div class="file-box">
+        <span>Ekran Görüntüleri Klasörü</span>
+        <strong>CloudQuest_Screenshots/</strong>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="gallery-title">Adım Adım Ekran Görüntüleri (14 Checkpoint)</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/01_onboarding_welcome.png" alt="Onboarding Welcome">
+      <div class="caption">1. Onboarding Hoşgeldin & Profil Belirleme</div>
+    </div>
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/02_diagnostic_quiz.png" alt="Diagnostic Quiz">
+      <div class="caption">2. Seviye Tespit Quiz Sorusu 1</div>
+    </div>
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/03_diagnostic_quiz_q2.png" alt="Diagnostic Quiz Q2">
+      <div class="caption">3. Seviye Tespit Quiz Sorusu 2</div>
+    </div>
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/04_diagnostic_quiz_q3.png" alt="Diagnostic Quiz Q3">
+      <div class="caption">4. Seviye Tespit Quiz Sorusu 3</div>
+    </div>
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/05_personalized_track.png" alt="Personalized Track">
+      <div class="caption">5. Kişiselleştirilmiş Öğrenme Parkuru</div>
+    </div>
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/06_dashboard_view.png" alt="Dashboard">
+      <div class="caption">6. Ana Kontrol Paneli & Önerilen Senaryo</div>
+    </div>
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/07_scenario_workspace.png" alt="Scenario Workspace">
+      <div class="caption">7. Senaryo Çalışma Alanı & Canlı Mimari Topolojisi</div>
+    </div>
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/08_hint_opened.png" alt="Hint Opened">
+      <div class="caption">8. Sokratik İpucu Çekmecesi Açılışı</div>
+    </div>
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/09_decision_feedback.png" alt="Decision Feedback">
+      <div class="caption">9. Mimari Karar Sonucu & Trade-off Analizi</div>
+    </div>
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/10_socratic_reflection.png" alt="Socratic Reflection">
+      <div class="caption">10. Sokratik Düşünme & Doğrulama Sorusu</div>
+    </div>
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/11_skillmap_view.png" alt="Skill Map">
+      <div class="caption">11. Beceri Haritası, Ustalık ve Bilgi Açıkları</div>
+    </div>
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/12_scenario_catalog.png" alt="Catalog">
+      <div class="caption">12. Senaryo Kütüphanesi & Filtreleme</div>
+    </div>
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/13_usability_lab.png" alt="Usability Lab">
+      <div class="caption">13. Kullanılabilirlik Laboratuvarı & SUS Değerlendirme</div>
+    </div>
+    <div class="gallery-item">
+      <img src="CloudQuest_Screenshots/14_completed_session_dashboard.png" alt="Completed Session">
+      <div class="caption">14. Tamamlanan Oturum & Güncellenen Ustalık Oranı</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -55,3 +55,9 @@ G*Power biyoistatistiksel güç analizi aracının (Means: Difference between tw
   npm run cli -- --effect-size 0.5 --power 0.80
   npm run agent -- "Tansiyon ilacı için öncesi 155, sonrası 142, r=0.6, %85 güçle kaç hasta gerekir?"
   ```
+
+
+### ☁️ CloudQuest — Personalized Cloud Computing Learning Platform
+- **Dizin:** [`cloudquest/`](./cloudquest)
+- **Açıklama:** Senaryo tabanlı, Sokratik geri bildirimli ve canlı telemetrili mobil öncelikli bulut bilişim eğitim platformu.
+- **Test:** Cypress ile 12 E2E kullanıcı yolculuğu testi ve video kaydı.
