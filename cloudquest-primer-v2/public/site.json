@@ -1,0 +1,8 @@
+{
+  "model_version": "2.0.0",
+  "hf_repo": "efe565/cloudquest-socratic-onnx",
+  "hf_commit": "LOCAL_PINNED_PENDING",
+  "pinned_base_url": "https://huggingface.co/efe565/cloudquest-socratic-onnx/resolve/LOCAL_PINNED_PENDING/",
+  "fallback_base_url": "model/"
+}
+

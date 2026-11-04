@@ -1,0 +1,97 @@
+{
+  "model_version": "2.0.0",
+  "threshold": 0.55,
+  "tolerance": 0.0001,
+  "feature_order": [
+    "sahne_no",
+    "kullanici_seviyesi",
+    "senaryo_zorlugu",
+    "ilk_etkilesim_sn",
+    "karar_suresi_sn",
+    "sik_degistirme_sayisi",
+    "ardisik_yanlis_dal",
+    "onceki_ipucu_sayisi"
+  ],
+  "cases": [
+    {
+      "id": "ornek_1_kararsiz_tikanma",
+      "description": "Kabul Örneği 1 — Beginner oyuncu Intermediate senaryoda kararsız kalır (Sokratik müdahale beklenir)",
+      "inputs": {
+        "sahne_no": 2,
+        "kullanici_seviyesi": 1,
+        "senaryo_zorlugu": 2,
+        "ilk_etkilesim_sn": 12.4,
+        "karar_suresi_sn": 34.0,
+        "sik_degistirme_sayisi": 3,
+        "ardisik_yanlis_dal": 1,
+        "onceki_ipucu_sayisi": 1
+      },
+      "oracle_probability": 0.924469,
+      "expected_intervention": true
+    },
+    {
+      "id": "ornek_2_akista_uzman",
+      "description": "Kabul Örneği 2 — Advanced oyuncu Beginner senaryoda akışta ilerler (Müdahale olmamalı)",
+      "inputs": {
+        "sahne_no": 2,
+        "kullanici_seviyesi": 3,
+        "senaryo_zorlugu": 1,
+        "ilk_etkilesim_sn": 6.2,
+        "karar_suresi_sn": 10.5,
+        "sik_degistirme_sayisi": 0,
+        "ardisik_yanlis_dal": 0,
+        "onceki_ipucu_sayisi": 0
+      },
+      "oracle_probability": 0.057487,
+      "expected_intervention": false
+    },
+    {
+      "id": "ornek_3_esik_sinir_bolgesi",
+      "description": "Sınır durumu (τ=0.55 çevresi) — Orta seviye oyuncu zor senaryoda 2 şık değişimiyle karar verir",
+      "inputs": {
+        "sahne_no": 2,
+        "kullanici_seviyesi": 2,
+        "senaryo_zorlugu": 3,
+        "ilk_etkilesim_sn": 9.5,
+        "karar_suresi_sn": 22.0,
+        "sik_degistirme_sayisi": 2,
+        "ardisik_yanlis_dal": 0,
+        "onceki_ipucu_sayisi": 1
+      },
+      "oracle_probability": 0.474787,
+      "expected_intervention": false
+    },
+    {
+      "id": "ornek_4_yuksek_risk_seri_hata",
+      "description": "Uç durum — Üst üste 2 yanlış dal + Advanced senaryo + 4 şık değişimi",
+      "inputs": {
+        "sahne_no": 3,
+        "kullanici_seviyesi": 1,
+        "senaryo_zorlugu": 3,
+        "ilk_etkilesim_sn": 15.0,
+        "karar_suresi_sn": 42.5,
+        "sik_degistirme_sayisi": 4,
+        "ardisik_yanlis_dal": 2,
+        "onceki_ipucu_sayisi": 2
+      },
+      "oracle_probability": 0.987855,
+      "expected_intervention": true
+    },
+    {
+      "id": "ornek_5_ilk_sahne_dengeli",
+      "description": "İlk sahne açılışı — Orta seviye oyuncu hızlı ve kararlı okuma ile ilk adımı geçer",
+      "inputs": {
+        "sahne_no": 1,
+        "kullanici_seviyesi": 2,
+        "senaryo_zorlugu": 1,
+        "ilk_etkilesim_sn": 4.8,
+        "karar_suresi_sn": 8.2,
+        "sik_degistirme_sayisi": 0,
+        "ardisik_yanlis_dal": 0,
+        "onceki_ipucu_sayisi": 0
+      },
+      "oracle_probability": 0.087823,
+      "expected_intervention": false
+    }
+  ]
+}

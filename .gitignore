@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+
+# Python & ML environments
+.venv/
+__pycache__/
+*.pyc
+*.joblib
+
+# Cypress transient artifacts
+cypress/screenshots/
+cypress/videos/

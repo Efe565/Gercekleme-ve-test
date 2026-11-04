@@ -61,3 +61,21 @@ G*Power biyoistatistiksel güç analizi aracının (Means: Difference between tw
 - **Dizin:** [`cloudquest/`](./cloudquest)
 - **Açıklama:** Senaryo tabanlı, Sokratik geri bildirimli ve canlı telemetrili mobil öncelikli bulut bilişim eğitim platformu.
 - **Test:** Cypress ile 12 E2E kullanıcı yolculuğu testi ve video kaydı.
+
+
+### 🎯 [CloudQuest — The Primer v2 (Dikey ONNX Modeli ile Uyarlamalı Bulut Mimarisi Eğitmeni)](./cloudquest-primer-v2)
+Sabit kurallı CloudQuest `v1.0` mimarisini, sahne içi 8 davranışsal telemetri sinyalinden kavramsal yanılgı riskini tahmin eden göreve özel (`sklearn → ONNX`) lojistik regresyon modeline bağlayan uçtan uca ML yaşam döngüsü (**Development · Deployment · Inference**) projesi.
+
+- **Dizin:** [`cloudquest-primer-v2/`](./cloudquest-primer-v2)
+- **Temel Özellikler:**
+  - Eğitim öncesi dondurulmuş kabul eşikleri (`spec.md`: `ROC-AUC >= 0.75`, `F1 >= 0.70`, `ONNX maks fark <= 1e-4`)
+  - KVKK uyumlu sıfır-PII Veri Toplama Modu (`data/oturumlar.csv`, `data/SOZLUK.md`) ve `SEED = 13` tekrarlanabilir eğitim kapısı (`train.py`)
+  - Taşınabilir ONNX artefaktı (`model/model.onnx`), istemci şema sözleşmesi (`model/config.json`), Model Kartı (`model/README.md`) ve güvenli geçiş planı (`RELEASE.md`)
+  - Python Test Kahini (`tests/parite.py`, `tests/parite.json`) ile tarayıcı içi `onnxruntime-web` arasında `< 1e-4` diferansiyel parite doğrulaması (`/?parite=1`) ve regresyon testleri
+  - Uyarlamalı kapalı kitap klasik vize tasarımı (`SINAV_TASARIMI.md`)
+- **Kurulum (3 Komut):**
+  ```bash
+  cd cloudquest-primer-v2
+  pip install -r requirements.txt && npm install
+  npm run dev
+  ```

@@ -1,0 +1,61 @@
+# CloudQuest (The Primer v2) — Eğitim Kapısı, Python Oracle Paritesi, Birim/Diferansiyel Test ve Cypress E2E
+name: ci
+
+on:
+  push:
+    branches: [main]
+    paths: ["cloudquest-primer-v2/**", ".github/workflows/ci.yml"]
+  pull_request:
+    paths: ["cloudquest-primer-v2/**", ".github/workflows/ci.yml"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cloudquest-primer-v2
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python ML & ONNX dependencies
+        run: pip install -r requirements.txt
+
+      - name: Reproducible Training + Eval Gate + Python Oracle Parity
+        run: |
+          python train.py
+          python tests/parite.py --check
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: cloudquest-primer-v2/package-lock.json
+
+      - name: Install Node dependencies & Run Unit + JS ONNX Parity Tests + Production Build
+        run: |
+          npm ci
+          npm run test:unit
+          npm run build
+          npm install --no-save cypress@14
+
+      - name: Run Cypress E2E (v1 Regression + v2 Parity & Adaptation)
+        uses: cypress-io/github-action@v6
+        with:
+          working-directory: cloudquest-primer-v2
+          install: false
+          start: npm run preview -- --port 4173 --host 127.0.0.1
+          wait-on: "http://127.0.0.1:4173"
+          config: baseUrl=http://127.0.0.1:4173,video=true
+
+      - name: Upload Cypress Videos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-videos
+          path: cloudquest-primer-v2/cypress/videos
