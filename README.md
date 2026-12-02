@@ -79,3 +79,20 @@ Sabit kurallı CloudQuest `v1.0` mimarisini, sahne içi 8 davranışsal telemetr
   pip install -r requirements.txt && npm install
   npm run dev
   ```
+
+### 🚑 [Kemal Abi'ye Sor — İlk Yardım Klip Rehberi (repli-qa)](./repli-qa)
+YZM301 `repli-qa` ödevi: Kullanıcının doğal dille anlattığı acil durumu JEV System One hızıyla (deterministik kurallar + isteğe bağlı hafif LLM + güvenli fallback) en uygun ilk yardım klibine yönlendiren, paramedik karakter "Kemal Abi" ile oyunlaştırılmış web uygulaması.
+
+- **Dizin:** `repli-qa/`
+- **Temel Özellikler:**
+  - Kesin JSON sözleşmesi ve geliştirme öncesi kabul eşikleri (`SPEC.md`), hayati durumda 112 yönlendirme recall = %100
+  - 25 klip, 18'inde Türk Kızılay / Kızılay Akademi resmi videoları (YouTube gömme), CPR metronomu, sesli okuma
+  - 49 soruluk altın eval seti, `eval_report.md`, 18 birim testi (katalog dışı ID, zaman aşımı → fallback)
+  - Oyun modları: Sor, Görev Modu (22 senaryo), Ritim Testi (kalp masajı ritmi); XP, rütbe ve rozetler
+  - Diferansiyel eval (`--compare`) ile iki LLM'i aynı sette kıyaslama
+- **Kurulum (3 Komut):**
+  ```bash
+  cd repli-qa
+  python src/server.py                     # http://127.0.0.1:8000
+  python src/eval.py --strict              # altın set → eval_report.md
+  ```
