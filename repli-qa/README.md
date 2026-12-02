@@ -48,7 +48,9 @@ Bu modda kurallar kapalıdır; her soruyu yalnızca LLM sınıflandırır ve son
 
 ## Demo Video
 
-- Demo video linki: *(60–90 sn video linki buraya eklenecek)*
+- **Demo video (85 sn):** [demo/kemal-abi-demo.mp4](demo/kemal-abi-demo.mp4). GitHub'da dosyaya tıklayınca oynatılır.
+- Video, uygulamayı gerçekten kullanan bir **Cypress uçtan uca testi** ile kaydedildi (`e2e/cypress/e2e/demo.cy.js`). Senaryo: hayati durum (112 + CPR klibi + metronom), acil olmayan durum, prompt injection, Görev Modu ve Ritim Testi; her adımda doğrulama (assertion) var. Cypress ses kaydetmediği için video sessizdir; açıklamalar ekrandaki altyazıdadır.
+- Yeniden üretmek için (sunucu açıkken): `cd e2e && npm install && npm run demo` → `e2e/cypress/videos/`
 
 ## Klasör Yapısı
 
@@ -65,6 +67,8 @@ web/style.css         Tema ve karakter animasyonları (göz kırpma, konuşma, a
 tests/golden_eval.json  49 soru (normal / boundary / adversarial / repeat)
 tests/test_router.py  18 birim testi: JSON şeması, katalog dışı clip_id koruması, LLM zaman aşımı
                       ve bozuk yanıt → fallback, hayati durumun LLM'e gitmemesi, senaryo verisi
+e2e/                  Cypress uçtan uca demo testi (videoyu da bu test kaydeder)
+demo/                 60–90 sn demo videosu
 media/                Klip videoları (isteğe bağlı; yoksa adımlar sesli okunur)
 ```
 
