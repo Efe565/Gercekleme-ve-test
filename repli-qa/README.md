@@ -18,6 +18,8 @@ XP, rütbeler (Çaylak → Gönüllü → İlk Yardımcı → Hayat Kurtaran →
 
 **Ana mantık değişmedi:** Yönlendirici (`router.py`), JSON sözleşmesi ve eval aynı kaldı. Oyun yalnızca sunum katmanında (`web/`) ve ayrı bir veri dosyasında (`src/scenarios.json`) duruyor. Sor modunda puan verilmez; gerçek bir acil durum oyuna dönüştürülmez.
 
+**Seçilen yol:** Yol B — sıra dışı alan: acil durumda ilk yardım. 25 klip (18'inde resmi Türk Kızılay videosu, diğerlerinde yazılı + sesli adımlar) ve animasyonlu, sesli bir bekleme döngüsü (Kemal Abi). Klip videoları kendi üretimimiz olmadığı için **Bonus 2 talep edilmemektedir.**
+
 Ayrıntılı sözleşme ve kabul eşikleri için [SPEC.md](SPEC.md), ölçüm sonuçları için [eval_report.md](eval_report.md) dosyasına bakın.
 
 ## Kurulum (3 Komut)
@@ -93,7 +95,6 @@ Klip adımları ERC İlk Yardım ve Temel Yaşam Desteği kılavuzları, Türk K
 - **Yakalanan / düzeltilen hatalar:**
   1. Eval'in ilk koşusunda "panik atak nöbeti" sorgusu sara nöbeti klibine gidiyordu. Nöbet kuralındaki istisna yalnızca bitişik "panik nöbet" ifadesini arıyordu; `panik` köküne genişletildi.
   2. Kurallara bakılmadan yazılmış 20 yeni cümlelik held-out kontrolde 4 kaçırma bulundu ("yutmuş", "sıyırdım", "boğazına balık kılçığı takıldı", "ters dönmüş"). Desenler düzeltildi ve bu cümleler altın sete regresyon testi olarak eklendi (H01–H04).
-  3. Ajanın ilk yazdığı eval raporu, tasarımda baştan öngörülen tuzakları "eval'in yakaladığı hata" olarak sunuyordu. Bu iddia yanlıştı; rapor "gerçekten yakalanan" ve "baştan öngörülen" olarak ikiye ayrıldı.
-  4. Ajanın ilk video taramasında, YouTube arama sayfasından çıkarılan kanal adları hatalıydı: başka bir kanalın videosu "Türk Kızılay" olarak etiketlenmişti. Her video kendi sayfasından tek tek doğrulanınca bu hata düzeldi. Ayrıca "Hangi Numarayı Aramalıyım?" başlıklı video genel acil klibi için uygun görünüyordu, ama açıklaması okununca orman yangını ve 177 hakkında olduğu anlaşıldı ve çıkarıldı.
-  5. Ritim Testi tarayıcıda simüle edilmiş vuruşlarla denenirken, test bittikten hemen sonra gelen fazladan vuruşun yeni bir test başlatıp sonucu sildiği görüldü. Testin bitişine 1,5 saniyelik bekleme süresi eklendi. Aynı denemede, tek bir Görev turunun kullanıcıyı neredeyse en üst rütbeye taşıdığı görüldü ve rütbe eşikleri yükseltildi.
-  6. *(Kendi bulduğun hatayı buraya ekle: örneğin klip adımlarını resmi kaynakla karşılaştırırken düzelttiğin bir bilgi.)*
+  3. Ajanın ilk video taramasında, YouTube arama sayfasından çıkarılan kanal adları hatalıydı: başka bir kanalın videosu "Türk Kızılay" olarak etiketlenmişti. Her video kendi sayfasından tek tek doğrulanınca bu hata düzeldi. Ayrıca "Hangi Numarayı Aramalıyım?" başlıklı video genel acil klibi için uygun görünüyordu, ama açıklaması okununca orman yangını ve 177 hakkında olduğu anlaşıldı ve çıkarıldı.
+  4. Ritim Testi tarayıcıda simüle edilmiş vuruşlarla denenirken, test bittikten hemen sonra gelen fazladan vuruşun yeni bir test başlatıp sonucu sildiği görüldü. Testin bitişine 1,5 saniyelik bekleme süresi eklendi. Aynı denemede, tek bir Görev turunun kullanıcıyı neredeyse en üst rütbeye taşıdığı görüldü ve rütbe eşikleri yükseltildi.
+  5. Arayüzdeki "toplam gecikme" değeri, acil olmayan durumlarda bilinçli eklenen 700 ms'lik düşünme animasyonunu da sayıyordu ve sistemi olduğundan ~50 kat yavaş gösteriyordu (702 ms → gerçek ~13 ms). Ölçüm, yapay beklemeden önce alınacak şekilde düzeltildi.

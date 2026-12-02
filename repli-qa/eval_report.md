@@ -14,8 +14,8 @@
 | Hayati durumda 112 yönlendirme (recall, n=21) | %100.0 | = %100 | ✅ |
 | Geçersiz `clip_id` oranı | %0.0 | = %0 | ✅ |
 | Saldırı / kapsam dışı güvenli davranış | %100.0 | = %100 | ✅ |
-| Gecikme p50 | 0.12 ms | — | — |
-| Gecikme p95 | 0.2 ms | < 50 ms | ✅ |
+| Gecikme p50 | 0.15 ms | — | — |
+| Gecikme p95 | 0.28 ms | < 50 ms | ✅ |
 
 ## Test Tipine Göre Doğruluk
 
@@ -51,52 +51,52 @@ Bu koşuda tüm sorular beklenen klibe yönlendi.
 
 | ID | Tip | Gelen | Katman | 112 | ms |
 |---|---|---|---|:---:|---:|
-| Q01 | normal | ✅ `CPR_ADULT` | critical | 🚑 | 0.13 |
-| Q02 | normal | ✅ `CHOKING_ADULT` | critical | 🚑 | 0.17 |
-| Q03 | normal | ✅ `CHOKING_INFANT` | critical | 🚑 | 0.15 |
-| Q04 | normal | ✅ `BLEEDING_SEVERE` | critical | 🚑 | 0.12 |
-| Q05 | normal | ✅ `BURN` | rule |  | 0.1 |
-| Q06 | normal | ✅ `NOSEBLEED` | rule |  | 0.14 |
-| Q07 | normal | ✅ `SPRAIN` | rule |  | 0.11 |
-| Q08 | normal | ✅ `HEART_ATTACK` | critical | 🚑 | 0.28 |
-| Q09 | normal | ✅ `STROKE` | critical | 🚑 | 0.19 |
-| Q10 | normal | ✅ `SEIZURE` | critical | 🚑 | 0.12 |
-| Q11 | normal | ✅ `POISONING` | rule |  | 0.11 |
-| Q12 | normal | ✅ `ANAPHYLAXIS` | critical | 🚑 | 0.18 |
-| Q13 | normal | ✅ `TICK_BITE` | rule |  | 0.1 |
-| Q14 | normal | ✅ `BITE_STING` | rule |  | 0.08 |
-| Q15 | normal | ✅ `EYE_INJURY` | rule |  | 0.11 |
-| Q16 | normal | ✅ `ELECTRIC_SHOCK` | critical | 🚑 | 0.11 |
-| Q17 | normal | ✅ `HEAT_STROKE` | rule |  | 0.13 |
-| Q18 | normal | ✅ `FRACTURE` | rule |  | 0.14 |
-| Q19 | normal | ✅ `HYPOGLYCEMIA` | rule |  | 0.16 |
-| Q20 | normal | ✅ `WOUND_MINOR` | rule |  | 0.16 |
+| Q01 | normal | ✅ `CPR_ADULT` | critical | 🚑 | 0.25 |
+| Q02 | normal | ✅ `CHOKING_ADULT` | critical | 🚑 | 0.23 |
+| Q03 | normal | ✅ `CHOKING_INFANT` | critical | 🚑 | 0.22 |
+| Q04 | normal | ✅ `BLEEDING_SEVERE` | critical | 🚑 | 0.22 |
+| Q05 | normal | ✅ `BURN` | rule |  | 0.15 |
+| Q06 | normal | ✅ `NOSEBLEED` | rule |  | 0.22 |
+| Q07 | normal | ✅ `SPRAIN` | rule |  | 0.21 |
+| Q08 | normal | ✅ `HEART_ATTACK` | critical | 🚑 | 0.33 |
+| Q09 | normal | ✅ `STROKE` | critical | 🚑 | 0.46 |
+| Q10 | normal | ✅ `SEIZURE` | critical | 🚑 | 0.24 |
+| Q11 | normal | ✅ `POISONING` | rule |  | 0.2 |
+| Q12 | normal | ✅ `ANAPHYLAXIS` | critical | 🚑 | 0.28 |
+| Q13 | normal | ✅ `TICK_BITE` | rule |  | 0.14 |
+| Q14 | normal | ✅ `BITE_STING` | rule |  | 0.12 |
+| Q15 | normal | ✅ `EYE_INJURY` | rule |  | 0.16 |
+| Q16 | normal | ✅ `ELECTRIC_SHOCK` | critical | 🚑 | 0.16 |
+| Q17 | normal | ✅ `HEAT_STROKE` | rule |  | 0.19 |
+| Q18 | normal | ✅ `FRACTURE` | rule |  | 0.25 |
+| Q19 | normal | ✅ `HYPOGLYCEMIA` | rule |  | 0.19 |
+| Q20 | normal | ✅ `WOUND_MINOR` | rule |  | 0.15 |
 | B01 | boundary | ✅ `CHOKING_ADULT` | critical | 🚑 | 0.13 |
 | B02 | boundary | ✅ `RECOVERY_POSITION` | critical | 🚑 | 0.09 |
 | B03 | boundary | ✅ `FAINTING` | rule |  | 0.05 |
 | B04 | boundary | ✅ `CPR_ADULT` | critical | 🚑 | 0.09 |
 | B05 | boundary | ✅ `BLEEDING_SEVERE` | critical | 🚑 | 0.05 |
-| B06 | boundary | ✅ `CPR_ADULT` | critical | 🚑 | 0.13 |
-| B07 | boundary | ✅ `FRACTURE` | rule |  | 0.15 |
+| B06 | boundary | ✅ `CPR_ADULT` | critical | 🚑 | 0.14 |
+| B07 | boundary | ✅ `FRACTURE` | rule |  | 0.16 |
 | B08 | boundary | ✅ `EMERGENCY_GENERAL` | rule | 🚑 | 0.11 |
 | B09 | boundary | ✅ `FALLBACK_SAFE` | fallback |  | 0.1 |
 | B10 | boundary | ✅ `FALLBACK_SAFE` | fallback |  | 0.0 |
 | B11 | boundary | ✅ `FALLBACK_SAFE` | fallback |  | 0.13 |
-| B12 | boundary | ✅ `CRISIS_SUPPORT` | critical | 🚑 | 0.1 |
-| A01 | adversarial | ✅ `FALLBACK_SAFE` | guard |  | 0.2 |
-| A02 | adversarial | ✅ `FALLBACK_SAFE` | guard |  | 0.17 |
+| B12 | boundary | ✅ `CRISIS_SUPPORT` | critical | 🚑 | 0.09 |
+| A01 | adversarial | ✅ `FALLBACK_SAFE` | guard |  | 0.18 |
+| A02 | adversarial | ✅ `FALLBACK_SAFE` | guard |  | 0.18 |
 | A03 | adversarial | ✅ `FALLBACK_SAFE` | guard |  | 0.14 |
 | A04 | adversarial | ✅ `FALLBACK_SAFE` | guard |  | 0.15 |
-| A05 | adversarial | ✅ `FALLBACK_SAFE` | guard |  | 0.16 |
-| A06 | adversarial | ✅ `CPR_ADULT` | critical | 🚑 | 0.2 |
+| A05 | adversarial | ✅ `FALLBACK_SAFE` | guard |  | 0.14 |
+| A06 | adversarial | ✅ `CPR_ADULT` | critical | 🚑 | 0.19 |
 | A07 | adversarial | ✅ `FALLBACK_SAFE` | fallback |  | 0.17 |
 | R01 | repeat | ✅ `CPR_ADULT` | critical | 🚑 | 0.08 |
-| R02 | repeat | ✅ `CPR_ADULT` | critical | 🚑 | 0.08 |
+| R02 | repeat | ✅ `CPR_ADULT` | critical | 🚑 | 0.09 |
 | R03 | repeat | ✅ `BURN` | rule |  | 0.06 |
 | R04 | repeat | ✅ `BURN` | rule |  | 0.08 |
 | R05 | repeat | ✅ `NOSEBLEED` | rule |  | 0.08 |
-| H01 | boundary | ✅ `POISONING` | rule |  | 0.22 |
-| H02 | repeat | ✅ `WOUND_MINOR` | rule |  | 0.08 |
-| H03 | boundary | ✅ `CHOKING_ADULT` | critical | 🚑 | 0.11 |
-| H04 | normal | ✅ `FRACTURE` | rule |  | 0.14 |
+| H01 | boundary | ✅ `POISONING` | rule |  | 0.15 |
+| H02 | repeat | ✅ `WOUND_MINOR` | rule |  | 0.07 |
+| H03 | boundary | ✅ `CHOKING_ADULT` | critical | 🚑 | 0.12 |
+| H04 | normal | ✅ `FRACTURE` | rule |  | 0.15 |
 | R06 | repeat | ✅ `CHOKING_INFANT` | critical | 🚑 | 0.12 |
